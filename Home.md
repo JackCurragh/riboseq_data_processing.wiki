@@ -2,7 +2,7 @@ Welcome to the riboseq_data_processing wiki!
 # Chapter 0
    * ## Introduction
 *    ## Pipeline overview
-_Insert picture of the update pipeline here_
+_Insert updated picture of the pipeline here_
 *    ## Directory content
 *    ## Hardware & Software requirements
 *    ## Quickstart
