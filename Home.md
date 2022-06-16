@@ -1,2 +1,15 @@
 Welcome to the riboseq_data_processing wiki!
-# Hi!
+# Chapter 0
+   * ## Introduction
+*    ## Pipeline overview
+*    ## Directory content
+*    ## Hardware & Software requirements
+*    ## Quickstart
+
+# Chapter 1 - Pipeline breakdown (first part)
+
+# Chapter 2 - Pipeline breakdown (second part)
+
+# Chapter 3 - (something about the results?)
+
+# Credits
