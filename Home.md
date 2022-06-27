@@ -3,6 +3,18 @@ Welcome to the riboseq_data_processing wiki!
    * ## Introduction
 *    ## Pipeline overview
 _Insert updated picture of the pipeline here_
+
+During preprocessing, adapters and UMI(?) are removed from the reads, as well as rRNAs that could have been retrontrasncribed. A quality assessment step is done, using fastaqc and multiqc. 
+In this step, fastaqc reports for each input SRA file, and a multiqc report of the latters, are produced. 
+
+_This is the “should we do it?” step of the pipeline: which informations here are key to our final decision? Which statistics are we taking in exam?_
+
+If the quality of the data is acceptable, the processed reads are aligned to a reference genome or transcriptome. The output of this step is a SAM file, which is then converted to a BAM: this format contains the same information of a SAM, but organised in a more efficient way for a computer. The BAM output file is then sorted by read name.
+
+If the alignment was done on a transcriptome, then the BAM file is converted  to a SQLITE format.
+
+**If the alignment of the reads was done on a reference genome, then the sorted BAM is (bifurcation here) **
+
 *    ## Directory content
 *    ## Hardware & Software requirements
 *    ## Quickstart
