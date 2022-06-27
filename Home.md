@@ -23,10 +23,29 @@ Because of this, adding another process, changing the order or adding "if…else
 
 
 # Chapter 1 - Pipeline breakdown (first part)
-*   ## Pipeline input files
+*   ## Preprocessing: Remove Adapters
+*   ## Preprocessing: Quality Assessment
+*   ## Preprocessing: Remove rRNAs
 
 
 # Chapter 2 - Pipeline breakdown (second part)
+*   ## Transcriptome: Align to Transcriptome
+*   ## Transcriptome: SAM to BAM conversion
+*   ## Transcriptome: Sorting the BAM
+*   ## Transcriptome: BAM to SQLITE
+
+*   ## Genome: Align to Genome
+*   ## Genome: SAM to BAM conversion
+*   ## Genome: Sorting the BAM
+*   ## Genome: Coverage Aggregates
+*   ## Genome: Cov-BedGraphtoBigWig
+*   ## Genome: Index Sorting the BAM
+*   ## Genome: Conversion to Cov
+*   ## Genome: Conversion to BED
+*   ## Genome: Conversion to BigWig
+*   ## Genome: Profile Aggregates
+*   ## Genome: BedGraphToBigWig
+
 
 # Chapter 3 - (something about the results?)
 
