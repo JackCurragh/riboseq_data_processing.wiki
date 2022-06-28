@@ -26,13 +26,54 @@ It has been adopted over the past version (DSL1) for several reasons, but with t
 This because in DSL2 process definition and execution are done separately in the pipeline script, thus granting more flexibility and making it easier to add, remove, or swap the pipeline's processes.
 
 To give a bit more of insight: back in DSL1, when each process was defined, its input and outputs channel names were used to chain such processes together. Due to this, to modify the pipeline it was necessary to modify the processes themselves in the script.
-In addition to this, conditional statements were obviously to be included among the processes, making the code less readable and harder to manipulate.
+In addition to this, conditional statements were obviously to be included among the processes, making the code less readable and harder to manipulate due to the indentations.
+
+~~~
+process step_A {
+    Input: item from channel_1
+    Output: item into channel_2
+    """
+    [...Script...]
+    """
+}
+
+process step_C {
+    Input: item from channel_2
+    Output: item into channel_3
+    """
+    [...Script...]
+    """
+}
+~~~
 
 In DSL2, processes are defined with no need to specify the names of input/output channels. Henceforth, they can be conceived and written as independent "bricks" of what makes the pipeline, in a similar fashion to how function are defined in programming languages such as Python.
+
 The information chaining them together (or determining the conditional execution of a process instead of another) is given in a separate block of code called **workflow object**.
 
-Because of this, adding another process, changing the order, or adding "if…else" statements becomes a matter of writing just a line of code in a well delimited section of the script, making the pipeline more readable and easier to manage.
+~~~
+process step_A {
+    Input: item
+    Output: item
+    """
+    [...Script...]
+    """
+}
 
+process step_C {
+    Input: item
+    Output: item
+    """
+    [...Script...]
+    """
+}
+
+workflow { 
+    my_data = Channel.fromPath(path/to/data.txt)
+    step_A(my_data)
+    step_C(step_A.out)
+}
+~~~
+Because of this, adding another process, changing the order, or adding "if…else" statements becomes a matter of writing just a line of code in a well delimited section of the script, making the pipeline more readable and easier to manage.
 
 # Chapter 1 - Pipeline breakdown (first part)
 *   ## Preprocessing: Remove Adapters
