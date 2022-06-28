@@ -27,6 +27,7 @@ This because in DSL2 process definition and execution are done separately in the
 
 To give a bit more of insight: back in DSL1, when each process was defined, its input and outputs channel names were used to chain such processes together. Due to this, to modify the pipeline it was necessary to modify the processes themselves in the script.
 In addition to this, conditional statements were obviously to be included among the processes, making the code less readable and harder to manipulate due to the indentations.
+In the example below, adding a "step_B" to the pipeline would require to change the input and output of the process "step_C". While trivial in this case, such a feat could become less intuitive in a more complex code.
 
 ~~~
 process step_A {
@@ -45,6 +46,7 @@ process step_C {
     """
 }
 ~~~
+
 
 In DSL2, processes are defined with no need to specify the names of input/output channels. Henceforth, they can be conceived and written as independent "bricks" of what makes the pipeline, in a similar fashion to how function are defined in programming languages such as Python.
 
