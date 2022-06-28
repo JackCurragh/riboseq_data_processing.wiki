@@ -78,7 +78,7 @@ workflow {
 Because of this, adding another process, changing the order, or adding "if…else" statements becomes a matter of writing just a line of code in a well delimited section of the script, making the pipeline more readable and easier to manage.
 
 # Chapter 1 - Pipeline breakdown (preprocessing)
-*   ## Preprocessing: Remove Adapters
+*   ## Adapters Removal
 *** THIS PARAGRAPH IS AN INTERIM PARAGRAPH, MORE ADJUSTMENTS WILL BE MADE ***
 
 _Specify what we mean by adapters_
@@ -112,7 +112,7 @@ else
 The code can be executed in different ways, depending if one or two adapter sequences are specified among the parameters _(in the yaml file)_.
 
 
-*   ## Preprocessing: Remove rRNAs
+*   ## rRNAs Removal
 
 rRNAs that have been retro-transcribed to cDNA need to be removed from the reads. 
 As a reminder: due to the nature of a riboseq experiment, some rRNA could end up being retro-transcribed along with the mRNA footprints. Such sequences are of no use and are removed from the files using **bowtie** in the process ***"rRNA_mapping"***.
@@ -150,7 +150,7 @@ Where there are reads mapping, the output is redirected to a txt file (*_rRNA_st
 
 
 
-*   ## Preprocessing: Quality Assessment
+*   ## Quality Assessment
 To control the quality of the input SRA files, two tools are used: Fastqc and Multiqc.
 Fastqc is a quality control tool for high throughput sequence data. It can be used to see if the data has any problems of which being aware.
 In our pipeline, a fastqc report is produced for each SRA file used.
