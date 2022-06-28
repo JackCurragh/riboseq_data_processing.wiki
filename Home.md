@@ -77,7 +77,7 @@ workflow {
 ~~~
 Because of this, adding another process, changing the order, or adding "if…else" statements becomes a matter of writing just a line of code in a well delimited section of the script, making the pipeline more readable and easier to manage.
 
-# Chapter 1 - Pipeline breakdown (first part)
+# Chapter 1 - Pipeline breakdown (preprocessing)
 *   ## Preprocessing: Remove Adapters
 *** THIS PARAGRAPH IS AN INTERIM PARAGRAPH, MORE ADJUSTMENTS WILL BE MADE ***
 
