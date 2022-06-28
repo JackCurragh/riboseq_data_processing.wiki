@@ -4,12 +4,12 @@ Welcome to the riboseq_data_processing wiki!
 *    ## Pipeline overview
 _Insert updated picture of the pipeline here_
 
-During preprocessing, adapters and UMI(?) are removed from the reads, as well as rRNAs that could have been retrontrasncribed. A quality assessment step is done, using fastaqc and multiqc. 
+During preprocessing, adapters and UMI(?) are removed from the reads, as well as rRNAs that could have been retrotranscribed. A quality assessment step is done, using fastaqc and multiqc. 
 In this step, fastaqc reports for each input SRA file, and a multiqc report of the latters, are produced. 
 
 _This is the “should we do it?” step of the pipeline: which informations here are key to our final decision? Which statistics are we taking in exam?_
 
-If the quality of the data is acceptable, the processed reads are aligned to a reference genome or transcriptome. The output of this step is a SAM file, which is then converted to a BAM: this format contains the same information of a SAM, but organised in a more efficient way for a computer. The BAM output file is then sorted by read name.
+If the quality of the data is acceptable, the processed reads are aligned to a reference genome or transcriptome. The output of this step is a SAM file, which is then converted to a BAM: this format contains the same information of a SAM, but organized in a more efficient way for a computer. The BAM output file is then sorted by read name.
 
 If the alignment was done on a transcriptome, then the BAM file is converted  to a SQLITE format.
 
@@ -36,12 +36,77 @@ Because of this, adding another process, changing the order or adding "if…else
 
 # Chapter 1 - Pipeline breakdown (first part)
 *   ## Preprocessing: Remove Adapters
-*   ## Preprocessing: Quality Assessment
+*** THIS PARAGRAPH IS AN INTERIM PARAGRAPH, MORE ADJUSTMENTS WILL BE MADE ***
+
+_Specify what we mean by adapters_
+
+Adapters sequences are removed from the fastq files in the process of the pipeline defined as ***"clip_fastq"***.
+
+*Input:* the raw fastq files. Nb. Sequences of adapters are given to the tool as *parameters* specified in a separate file.
+
+*Output:* the clipped fastq files.
+
+*Code:* 
+
+~~~
+
+if( params.adapter1 && params.adapter2)
+        	"""
+        	cutadapt --minimum-length=25 -a $params.adapter1 -a $params.adapter2 -o $raw_fastq"_clipped.fastq" $raw_fastq
+        	"""
+else
+       		"""
+		cutadapt --minimum-length=25 -a $params.adapter1 -o $raw_fastq"_clipped.fastq" $raw_fastq
+		"""
+~~~
+
+
+
+
 *   ## Preprocessing: Remove rRNAs
+*   ## Preprocessing: Quality Assessment
+To control the quality of the input SRA files, two tools are used: Fastqc and Multiqc.
+Fastqc is a quality control tool for high throughput sequence data. It can be used to see if the data has any problems of which being aware.
+In our pipeline, a fastqc report is produced for each SRA file used.
+Intuitively, this leads to a long list of reports which could be quite daunting (and impractical) to read one by one. That’s where Multiqc comes into play.
+This tools allows the aggregation of results from bioinformatics analyses into a single report, which therefore makes it easier to have a comprehensive view on the SRA files used as input.
+
+Fastqc is implemented in the ***"fastqc_on_processed"*** process in the pipeline.
+
+*Input:* the fastq file, once rRNAs and adapters have been removed.
+
+*Output:* a html report for each file.
+
+*Code:*
+~~~
+"""
+fastqc -q $processed_fastq
+"""
+~~~
+
+Multiqc is implemented in the ***"multqc_on_fastq"*** process.
+
+*Input:* the html reports.
+
+*Output:* a single html report and a file containing output data.
+
+*Code:* 
+
+~~~
+"""
+multiqc .
+"""
+~~~
+
 
 
 # Chapter 2 - Pipeline breakdown (second part)
 *   ## Transcriptome: Align to Transcriptome
+~~~
+insert code here
+~~~
+
+
 *   ## Transcriptome: SAM to BAM conversion
 *   ## Transcriptome: Sorting the BAM
 *   ## Transcriptome: BAM to SQLITE
