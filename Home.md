@@ -105,7 +105,7 @@ else
 
 --minimum-length -> discards processed reads shorter than the specified value.
 
--a -> the adapter sequence, given as a parameter (or two).
+-a -> the 3' adapter sequence, given as a parameter (there can be two as well).
 
 -o -> the output file name.
 
