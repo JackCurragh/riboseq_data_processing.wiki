@@ -51,19 +51,54 @@ Adapters sequences are removed from the fastq files in the process of the pipeli
 ~~~
 
 if( params.adapter1 && params.adapter2)
-        	"""
-        	cutadapt --minimum-length=25 -a $params.adapter1 -a $params.adapter2 -o $raw_fastq"_clipped.fastq" $raw_fastq
-        	"""
+        """
+        cutadapt --minimum-length=25 -a $params.adapter1 -a $params.adapter2 -o $raw_fastq"_clipped.fastq" $raw_fastq
+        """
 else
-       		"""
-		cutadapt --minimum-length=25 -a $params.adapter1 -o $raw_fastq"_clipped.fastq" $raw_fastq
-		"""
+       	"""
+	cutadapt --minimum-length=25 -a $params.adapter1 -o $raw_fastq"_clipped.fastq" $raw_fastq
+	"""
 ~~~
 
 
-
-
 *   ## Preprocessing: Remove rRNAs
+
+rRNAs that have been retro-transcribed to cDNA need to be removed from the reads. 
+As a reminder: due to the nature of a riboseq experiment, some rRNA could end up being retro-transcribed along with the mRNA footprints. Such sequences are of no use and are removed from the files using **bowtie** in the process ***"rRNA_mapping"***.
+
+*Input:* clipped fastq files from the previous step.
+
+*Output:* a .txt file where mapping rRNAs are detailed and a fastq file of all the reads on which rRNAs did not map (which will be used downstream).
+
+*Code:* 
+
+~~~
+"""
+bowtie -p 8 -v 3 --norc --phred33-qual $params.rRNA_index -q ${clipped_fastq} --un ${clipped_fastq.baseName}_less_rRNA.fastq > ${clipped_fastq.baseName}_rRNA_stats.txt 2>&1
+"""
+~~~
+
+-p -> specifies the number of parallel search threads to launch (8 in this case).
+
+-v -> Reports alignments with at most n mismatches (need to specify an integer).
+
+--norc -> Tells bowtie to not attempt to align against the reverse-complement reference strand.
+
+--phred33-qual -> Input qualities are ASCII chara equal to the Phred quality plus 33.
+
+-q -> The query input files, in fastq format.
+
+--un -> Allows to write all the reads that could not be aligned to a file with the specified name.
+
+2>&1 -> Redirect the stderror of the program to the same location the stdout is being redirected. 
+
+To summarise: we use the rRNA_index to check for rRNAs in our fastq file. Reads not mapping to any rRNAs are sent to a fastq file (*_less_rRNA.fastq) which will be used by the downstream pipeline.
+Where there are reads mapping, the output is redirected to a txt file (*_rRNA_stats.txt).
+(we are using the algorithm in “reverse”: it maps rRNAs, and we use it to get whatever does not map!).
+
+
+
+
 *   ## Preprocessing: Quality Assessment
 To control the quality of the input SRA files, two tools are used: Fastqc and Multiqc.
 Fastqc is a quality control tool for high throughput sequence data. It can be used to see if the data has any problems of which being aware.
