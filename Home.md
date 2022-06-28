@@ -23,7 +23,7 @@ If the alignment was done on a transcriptome, then the BAM file is converted  to
 The DSL2 (Domain Specific Language 2) is the set of syntax rules which can be used to write a nextflow pipeline.
 
 It has been adopted over the past version (DSL1) for several reasons, but with the same overall effect: DSL2 makes it easier to write and manage a pipeline.
-This because in DSL2 process definition and execution are done separately in the pipeline script, thus granting more flexibility and making it easier to add or remove parts of the pipeline.
+This because in DSL2 process definition and execution are done separately in the pipeline script, thus granting more flexibility and making it easier to add, remove, or swap the pipeline's processes.
 
 To give a bit more of insight: back in DSL1, when each process was defined, its input and outputs channel names were used to chain such processes together. Due to this, to modify the pipeline it was necessary to modify the processes themselves in the script.
 In addition to this, conditional statements were obviously to be included among the processes, making the code less readable and harder to manipulate.
