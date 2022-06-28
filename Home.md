@@ -103,6 +103,12 @@ else
 	"""
 ~~~
 
+--minimum-length -> discards processed reads shorter than the specified value.
+- a -> the adapter sequence, given as a parameter (or two).
+-o -> the output file name.
+
+The code can be executed in different ways, depending if one or two adapter sequences are specified among the parameters _(in the yaml file)_.
+
 
 *   ## Preprocessing: Remove rRNAs
 
