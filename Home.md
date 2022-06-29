@@ -186,7 +186,7 @@ multiqc .
 
 
 
-# Chapter 2 - Pipeline breakdown (second part)
+# Chapter 2 - Pipeline breakdown ("Transcriptome Branch")
 *   ## Align to Transcriptome
 
 This step is performed in the *transcriptome_mapping* process of the pipeline.
@@ -300,6 +300,8 @@ To perform this step, the bam_to_sqlite script is used. _NEED MORE INFO ON THE S
 
 
 
+# Chapter 3 - Pipeline breakdown ("Genome Branch")
+
 *   ## Genome: Align to Genome
 *   ## Genome: SAM to BAM conversion
 *   ## Genome: Sorting the BAM
@@ -313,6 +315,6 @@ To perform this step, the bam_to_sqlite script is used. _NEED MORE INFO ON THE S
 *   ## Genome: BedGraphToBigWig
 
 
-# Chapter 3 - (something about the results?)
+# Chapter 4 - (something about the results?)
 
 # Credits
