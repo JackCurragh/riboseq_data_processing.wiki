@@ -187,10 +187,43 @@ multiqc .
 
 
 # Chapter 2 - Pipeline breakdown (second part)
-*   ## Transcriptome: Align to Transcriptome
+*   ## Align to Transcriptome
+
+This step is performed in the *transcriptome_mapping* process of the pipeline.
+
+*Input:* A fastq file with the reads (processed so to not have adapters, UMIs and rRNAs) and a bowtie index.
+
+*Output:* An alignment file in SAM format.
+
+*Code:*
+
 ~~~
-insert code here
+"""
+bowtie -p 8 --norc -a -m 100 -l 25 -n 2  -S  -x $params.transcriptome_index -q ${less_rrna_fastq} ${less_rrna_fastq.baseName}_transcriptome.sam  > ${less_rrna_fastq.baseName}_trips_alignment_stats.txt 2>&1
+"""
 ~~~
+
+-p -> specifies the number of parallel search threads to launch.
+
+--norc -> tells to not align against the reverse complement.
+
+-a -> Report all valid alignments per read
+
+-m -> Represses all alignments for a read if more than 100 valid ones exist for that read.
+
+-l -> Seed length, the number of bases of the high-quality end of the read to which the n-ceiling applies.
+
+-n -> Maximum number of mismatches allowed in the seed (see above).
+
+-S -> Print alignments in a SAM format.
+
+-x -> Basename of the Bowtie index to be searched. Such index is among the parameters file.
+
+-q -> Query input files.
+
+2>&1 -> Redirect the stderror of the program to the same location the stdout is being redirected. 
+
+In this snipped of code, the alignment is saved as a SAM file (${less_rrna_fastq.baseName}_transcriptome.sam), while the alignment stats are redirected to a txt file (${less_rrna_fastq.baseName}_trips_alignment_stats.txt).
 
 
 *   ## Transcriptome: SAM to BAM conversion
