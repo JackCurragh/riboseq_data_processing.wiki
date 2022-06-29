@@ -227,8 +227,78 @@ In this snipped of code, the alignment is saved as a SAM file (${less_rrna_fastq
 
 
 *   ## Transcriptome: SAM to BAM conversion
+
+This step is performed in the *transcriptome_sam_to_bam* process of the pipeline.
+
+*Input:* A SAM file.
+
+*Output:* a BAM file.
+
+*Code:*
+
+~~~
+"""
+samtools view -@ 8 -b -S ${transcriptome_sam.baseName}.sam -o ${transcriptome_sam.baseName}.bam
+"""
+~~~
+
+The command **view** of samtools is used to convert the file in a bam, along the following flags.
+
+-@ -> Specifies the number of threads.
+
+-b -> Indicates the output to be a BAM file.
+
+-S -> Specifies the input is a SAM file. It was necessary for versions of samtools prior to 1.15, the more recent versions automatically detect the input format.
+
+-o -> Indicates the output name.
+
+
+
 *   ## Transcriptome: Sorting the BAM
+
+This step is performed in the *transcriptome_sam_to_bam* process of the pipeline.
+
+
+*Input:* a BAM file.
+
+*Output:* a sorted BAM file (.sorted_bam).
+
+*Code:*
+
+~~~
+"""
+samtools sort -m 1G -n -@ 8 ${transcriptome_sam.baseName}.bam > ${transcriptome_sam.baseName}.bam_sorted
+"""
+~~~
+
+The *sort* command is used to sort the BAM file.
+
+-m -> The max required memory per thread.
+
+-n -> Sort by read names.
+
+-@ -> Set the number of threads.
+
+
 *   ## Transcriptome: BAM to SQLITE
+
+This step is performed in the *bam_to_sqlite* process of the pipeline.
+
+*Input:* A ".sorted_bam" file.
+
+*Output:* A ".sqlite" file.
+
+*Code:*
+
+~~~
+"""
+bam_to_sqlite.py ${sorted_bam} $params.annotation_sqlite ${sorted_bam.baseName}
+"""
+~~~
+
+To perform this step, the bam_to_sqlite script is used. _NEED MORE INFO ON THE SCRIPT INPUT PARAMETERS_
+
+
 
 *   ## Genome: Align to Genome
 *   ## Genome: SAM to BAM conversion
