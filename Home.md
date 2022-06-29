@@ -226,7 +226,7 @@ bowtie -p 8 --norc -a -m 100 -l 25 -n 2  -S  -x $params.transcriptome_index -q $
 In this snipped of code, the alignment is saved as a SAM file (${less_rrna_fastq.baseName}_transcriptome.sam), while the alignment stats are redirected to a txt file (${less_rrna_fastq.baseName}_trips_alignment_stats.txt).
 
 
-*   ## Transcriptome: SAM to BAM conversion
+*   ## SAM to BAM conversion
 
 This step is performed in the *transcriptome_sam_to_bam* process of the pipeline.
 
@@ -254,7 +254,7 @@ The command **view** of samtools is used to convert the file in a bam, along the
 
 
 
-*   ## Transcriptome: Sorting the BAM
+*   ## Sorting the BAM
 
 This step is performed in the *transcriptome_sam_to_bam* process of the pipeline.
 
@@ -280,7 +280,7 @@ The *sort* command is used to sort the BAM file.
 -@ -> Set the number of threads.
 
 
-*   ## Transcriptome: BAM to SQLITE
+*   ## BAM to SQLITE conversion
 
 This step is performed in the *bam_to_sqlite* process of the pipeline.
 
