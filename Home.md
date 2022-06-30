@@ -4,7 +4,7 @@ Welcome to the riboseq_data_processing wiki!
 *    ## Pipeline overview
 _Insert updated picture of the pipeline here_
 
-![](https://github.com/JackCurragh/riboseq_data_processing/blob/main/images/riboseq-pipeline.jpg)
+![](https://github.com/JackCurragh/riboseq_data_processing/blob/main/images/riboseq-pipeline.png)
 
 During preprocessing, adapters and UMI(?) are removed from the reads, as well as rRNAs that could have been retrotranscribed. A quality assessment step is done, using fastaqc and multiqc. 
 In this step, fastaqc reports for each input SRA file, and a multiqc report of the latters, are produced. 
