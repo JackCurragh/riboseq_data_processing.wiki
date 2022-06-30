@@ -94,20 +94,15 @@ Adapters sequences are removed from the fastq files in the process of the pipeli
 *Code:* 
 
 ~~~
-
-if( params.adapter1 && params.adapter2)
-        """
-        cutadapt --minimum-length=25 -a $params.adapter1 -a $params.adapter2 -o $raw_fastq"_clipped.fastq" $raw_fastq
-        """
-else
-       	"""
-	cutadapt --minimum-length=25 -a $params.adapter1 -o $raw_fastq"_clipped.fastq" $raw_fastq
-	"""
+"""
+cutadapt --minimum-length=25 -a "file:adapters.fa;min_overlap=5;noindels" -o $raw_fastq"_clipped.fastq" $raw_fastq
+"""
 ~~~
 
 --minimum-length -> discards processed reads shorter than the specified value.
 
 -a -> the 3' adapter sequence, given as a parameter (there can be two as well).
+***NB.*** When using the "file:" notation to read a FASTA file with adapters, is it possibile to speicify file-specific search filters: in this case, minumm overlap of 5 and no indels.
 
 -o -> the output file name.
 
