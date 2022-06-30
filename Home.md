@@ -20,6 +20,9 @@ If the alignment was done on a transcriptome, then the BAM file is converted  to
 *    ## Directory content
 *    ## Hardware & Software requirements
 *    ## Quickstart
+
+In the execution directory, create a folder named "fastq" and insert the fastq files you are going to use in there.
+
 *    ## Why DSL2?
 
 The DSL2 (Domain Specific Language 2) is the set of syntax rules which can be used to write a nextflow pipeline.
