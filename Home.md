@@ -295,7 +295,18 @@ bam_to_sqlite.py ${sorted_bam} $params.annotation_sqlite ${sorted_bam.baseName}
 """
 ~~~
 
-To perform this step, the bam_to_sqlite script is used. _NEED MORE INFO ON THE SCRIPT INPUT PARAMETERS_
+To perform this step, the bam_to_sqlite script is used. 
+
+The following python modules need to be installed for the script to run:
+- sys
+- pysam
+- operator
+- os
+- time
+- sqlite3
+- slitedict
+
+_NEED MORE INFO ON THE SCRIPT INPUT PARAMETERS_
 
 
 
