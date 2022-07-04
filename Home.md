@@ -179,7 +179,7 @@ Multiqc is implemented in the ***"multqc_on_fastq"*** process.
 
 ~~~
 """
-multiqc .
+multiqc ./fastqc
 """
 ~~~
 
@@ -198,7 +198,7 @@ This step is performed in the *transcriptome_mapping* process of the pipeline.
 
 ~~~
 """
-bowtie -p 8 --norc -a -m 100 -l 25 -n 2  -S  -x $params.transcriptome_index -q ${less_rrna_fastq} ${less_rrna_fastq.baseName}_transcriptome.sam  > ${less_rrna_fastq.baseName}_trips_alignment_stats.txt 2>&1
+bowtie -p 8 --norc -a -m 100 -l 25 -n 2 $params.transcriptome_index -q ${less_rrna_fastq} -S ${less_rrna_fastq.baseName}_transcriptome.sam  > ${less_rrna_fastq.baseName}_trips_alignment_stats.txt 2>&1
 """
 ~~~
 
@@ -215,8 +215,6 @@ bowtie -p 8 --norc -a -m 100 -l 25 -n 2  -S  -x $params.transcriptome_index -q $
 -n -> Maximum number of mismatches allowed in the seed (see above).
 
 -S -> Print alignments in a SAM format.
-
--x -> Basename of the Bowtie index to be searched. Such index is among the parameters file.
 
 -q -> Query input files.
 
